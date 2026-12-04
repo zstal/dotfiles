@@ -210,8 +210,6 @@ function git-stale-branches () {
 #
 # network
 #
-alias myip='echo $(curl --silent https://ifconfig.me)'
-alias pyserver="python3 -m http.server"
 alias yt="yt-dlp --format 'bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]' --output '%(extractor_key)s-[%(id)s].%(ext)s'"
 alias yt360="yt-dlp --format 'bv*[ext=mp4][height<=360]+ba[ext=m4a]/b[ext=mp4][height<=360]' --output '%(extractor_key)s-[%(id)s].%(ext)s'"
 alias yt720="yt-dlp --format 'bv*[ext=mp4][height<=720]+ba[ext=m4a]/b[ext=mp4][height<=720]' --output '%(extractor_key)s-[%(id)s].%(ext)s'"
@@ -304,6 +302,39 @@ function dock_spacer_add() {
     defaults write com.apple.dock persistent-apps -array-add '{tile-data={}; tile-type="spacer-tile";}'
     killall Dock
 }
+
+#
+# age
+#
+age-encrypt() (
+    set -o pipefail
+
+    if [ "$#" -lt 2 ]; then
+        echo "Usage: age-encrypt <output.age> <files...>" >&2
+        return 1
+    fi
+
+    local output="$1"
+    shift
+
+    tar -czf - -- "$@" | age -p -o "$output"
+)
+
+age-decrypt() (
+    set -o pipefail
+
+    if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+        echo "Usage: age-decrypt <archive.age> [directory]" >&2
+        return 1
+    fi
+
+    local input="$1"
+    local output="${2:-.}"
+
+    mkdir -p -- "$output" || return 1
+
+    age -d "$input" | tar -xzf - -C "$output"
+)
 
 #
 # fzf
