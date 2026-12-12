@@ -17,8 +17,8 @@
       mode: 0700
 
 - shell:
-  - [touch ~/.hushlogin]
-  - [touch ~/.gituser]
+  - [touch ~/.hushlogin ~/.gituser]
+  - [chflags hidden ~/Movies/TV ~/Music/Music]
 
 - defaults:
     link:
