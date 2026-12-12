@@ -1,5 +1,3 @@
-brew 'bat'
-brew 'cloc'
 brew 'duti'
 brew 'exiftool'
 brew 'fd'
@@ -8,9 +6,5 @@ brew 'fzf'
 brew 'git-delta'
 brew 'imagemagick'
 brew 'ripgrep'
-brew 'tarsnap'
 brew 'yt-dlp'
 brew 'zsh-syntax-highlighting'
-
-# brew 'magic-wormhole' # secure file transfer
-# brew 'ocrmypdf' # makes scanned PDFs searchable and copyable
