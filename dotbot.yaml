@@ -32,8 +32,6 @@
       path: agents/AGENTS.md
     ~/.config/ghostty/config:
       path: ghostty/config
-    ~/.config/opencode:
-      path: agents/AGENTS.md
     ~/.gitconfig:
       path: git/gitconfig
     ~/.hammerspoon:
