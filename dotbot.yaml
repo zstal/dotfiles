@@ -18,7 +18,6 @@
 
 - shell:
   - [touch ~/.hushlogin ~/.gituser]
-  - [chflags hidden ~/Movies/TV ~/Music/Music]
 
 - defaults:
     link:
