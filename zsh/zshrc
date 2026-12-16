@@ -280,11 +280,23 @@ function rename_files_using_exif() {
 # misc
 #
 
+function my_ip_internal() {
+    ipconfig getifaddr en0
+}
+
+function my_ip_external() {
+    curl "https://ip.me"
+}
+
+function http_server_on_random_port() {
+    python3 -m http.server $(jot -r 1 1000 9999)
+}
+
 function ts() {
     if [ "$#" -eq 0 ]; then
-        date +%s
+        echo "Current timestamp: $(date +%s)"
     else
-        date -r "$1" "+%Y-%m-%d %H:%M:%S %Z"
+        echo "Timestamp represents: $(date -r "$1" "+%Y-%m-%d %H:%M:%S %Z")"
     fi
 }
 
