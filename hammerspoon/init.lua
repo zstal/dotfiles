@@ -124,6 +124,32 @@ end)
 hs.audiodevice.watcher.start()
 
 --
+-- Mouse side buttons as trackpad swipes (replaces SaneSideButtons)
+--
+
+local mouseBackButton = 3
+local mouseForwardButton = 4
+
+local function postSwipe(direction)
+  hs.eventtap.event.newGesture('beginSwipe' .. direction):post()
+  hs.eventtap.event.newGesture('endSwipe' .. direction):post()
+end
+
+-- Global so the tap is not garbage collected after init.lua finishes
+sideButtonsTap = hs.eventtap.new({ hs.eventtap.event.types.otherMouseDown }, function(event)
+  local button = event:getProperty(hs.eventtap.event.properties.mouseEventButtonNumber)
+  if button == mouseBackButton then
+    postSwipe('Left')
+    return true
+  elseif button == mouseForwardButton then
+    postSwipe('Right')
+    return true
+  end
+  return false
+end)
+sideButtonsTap:start()
+
+--
 -- Misc
 --
 
